@@ -41,3 +41,17 @@ class MainPage(BasePage):
     @allure.step('Нажимаем на логотип «Яндекс»')
     def click_yandex_logo(self):
         self.click_element(MainPageLocators.YANDEX_LOGO)
+
+    @allure.step('Кликаем логотип «Яндекс» и переключаемся на новую вкладку')
+    def open_yandex_in_new_tab(self):
+        self.click_yandex_logo()
+        self.wait_for_new_tab_and_switch()
+        self.wait_until_url_is_loaded()
+
+    @allure.step('Проверяем, что текущий URL совпадает с ожидаемым')
+    def is_current_url_equal_to(self, expected_url):
+        return self.get_current_url() == expected_url
+
+    @allure.step('Проверяем, что текущий URL содержит одну из подстрок: {expected_parts}')
+    def is_current_url_contains_any(self, *expected_parts):
+        return self.url_contains_any(*expected_parts)

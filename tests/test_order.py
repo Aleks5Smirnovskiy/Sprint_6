@@ -55,7 +55,7 @@ class TestOrderScooter:
 
         main_page.click_scooter_logo()
 
-        assert driver.current_url == MAIN_PAGE_URL
+        assert main_page.is_current_url_equal_to(MAIN_PAGE_URL)
 
     @allure.title('Переход на Дзен по клику на логотип «Яндекс»')
     def test_yandex_logo_redirect(self, driver):
@@ -63,12 +63,6 @@ class TestOrderScooter:
         main_page.open()
         main_page.accept_cookies()
 
-        main_page.click_yandex_logo()
+        main_page.open_yandex_in_new_tab()
 
-        # Переключаемся на новую вкладку
-        from selenium.webdriver.support.wait import WebDriverWait
-        WebDriverWait(driver, 10).until(lambda d: len(d.window_handles) > 1)
-        driver.switch_to.window(driver.window_handles[1])
-
-        WebDriverWait(driver, 15).until(lambda d: d.current_url != '' and d.current_url != 'about:blank')
-        assert DZEN_URL in driver.current_url or 'ya.ru' in driver.current_url
+        assert main_page.is_current_url_contains_any(DZEN_URL, 'ya.ru')

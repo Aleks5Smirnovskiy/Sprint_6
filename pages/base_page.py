@@ -35,3 +35,21 @@ class BasePage:
 
     def get_text(self, locator, timeout=10):
         return self.find_element(locator, timeout).text
+
+    def get_current_url(self):
+        return self.driver.current_url
+
+    def wait_for_new_tab_and_switch(self, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+            lambda d: len(d.window_handles) > 1
+        )
+        self.driver.switch_to.window(self.driver.window_handles[1])
+
+    def wait_until_url_is_loaded(self, timeout=15):
+        WebDriverWait(self.driver, timeout).until(
+            lambda d: d.current_url not in ('', 'about:blank')
+        )
+
+    def url_contains_any(self, *parts):
+        current_url = self.get_current_url()
+        return any(part in current_url for part in parts)
